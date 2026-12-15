@@ -1,0 +1,22 @@
+# Elixir
+/_build/
+/cover/
+/deps/
+/doc/
+/.fetch
+erl_crash.dump
+*.ez
+*.beam
+/tmp/
+
+# Site gerado
+/_site/
+
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Sistema e editor
+.DS_Store
+.elixir_ls/
