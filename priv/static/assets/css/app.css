@@ -1,0 +1,15 @@
+html{scroll-behavior:smooth}
+body{margin:0;background:#E4EEF3}
+a{color:#1C1916}a:hover{color:#C42A1C}
+a:focus-visible,button:focus-visible{outline:3px solid #E03122;outline-offset:4px}
+.menu a:hover{text-decoration:underline!important;text-underline-offset:6px;text-decoration-thickness:2px}
+.pilula{transition:background-color .2s}
+.pilula:hover{background-color:#C42A1C!important}
+.linha span,.linha svg{transition:color .2s,transform .25s}
+.linha:hover .nome{color:#E03122}
+.linha:hover svg{transform:translate(6px,-6px)}
+.botao:hover{background-color:#1C1916!important;color:#ffffff!important}
+@keyframes abana{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-11deg)}75%{transform:rotate(5deg)}}
+.rabo{transform-origin:0 0;animation:abana .46s ease-in-out .7s 6}
+.bichos:hover .rabo{animation:abana .46s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rabo,.bichos:hover .rabo{animation:none}}
