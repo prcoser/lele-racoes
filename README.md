@@ -36,6 +36,20 @@ Quando você salva um arquivo, o navegador atualiza sozinho. Para desligar, aper
 | `priv/static/assets/js/mapa.js` | Mapa interativo e caminho de patinhas |
 | `priv/static/assets/js/horario.js` | Aviso "Aberto agora" |
 | `priv/static/images/` | Logo e ícone da aba |
+| `priv/produtos/produtos.csv` | Lista de produtos da loja |
+| `priv/produtos/produtos_com_fotos.xlsx` | A mesma lista, com as fotos dentro da planilha |
+| `priv/static/fotos/` | Fotos dos produtos |
+
+## Produtos
+
+Cada linha do `produtos.csv` é uma apresentação ou um sabor. O mesmo código pode aparecer em várias linhas.
+
+A coluna "Arquivo da foto" já tem o caminho da imagem no site. O valor `fotos/8.jpg` abre em `/fotos/8.jpg`.
+
+Antes de mostrar uma foto no site:
+
+- Confira as linhas com a situação "Encontrada pelo nome, conferir".
+- Peça a autorização ou a imagem oficial ao fabricante. A coluna "Fonte da foto" diz de onde cada foto veio.
 
 ## Testes
 

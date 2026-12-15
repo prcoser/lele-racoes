@@ -8,4 +8,11 @@ defmodule LeleRacoesWeb.PageControllerTest do
     assert html =~ ~s(id="horario")
     assert html =~ ~s(id="mapa-ruas")
   end
+
+  test "as fotos dos produtos abrem no caminho do CSV", %{conn: conn} do
+    conn = get(conn, "/fotos/8.jpg")
+
+    assert conn.status == 200
+    assert get_resp_header(conn, "content-type") == ["image/jpeg"]
+  end
 end

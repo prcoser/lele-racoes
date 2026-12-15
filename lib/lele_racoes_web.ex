@@ -17,7 +17,7 @@ defmodule LeleRacoesWeb do
   those modules here.
   """
 
-  def static_paths, do: ~w(assets fonts images robots.txt)
+  def static_paths, do: ~w(assets fonts fotos images robots.txt)
 
   def router do
     quote do
