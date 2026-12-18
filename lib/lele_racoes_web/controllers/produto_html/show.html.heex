@@ -1,0 +1,78 @@
+<div class="pagina">
+  <div class="faixa faixa-curta">
+    <Layouts.cabecalho />
+  </div>
+
+  <main class="largura produto">
+    <p class="caminho">
+      <a href={~p"/produtos"}>Produtos</a>
+      <span aria-hidden="true">/</span>
+      <a href={~p"/produtos?#{[categoria: @produto.categoria.id]}"}>{@produto.categoria.nome}</a>
+    </p>
+
+    <div class="produto-colunas">
+      <div id="produto-figura" class="produto-figura">
+        <.figura produto={@produto} foto={@produto.foto} alt={@produto.nome} />
+        <small id="sem-foto" hidden={@produto.foto != nil}>Desenho ilustrativo. Peça uma foto no WhatsApp.</small>
+      </div>
+
+      <div>
+        <h1 class="produto-nome">{junto(@produto.nome)}</h1>
+
+        <fieldset :if={length(@produto.opcoes) > 1} id="opcoes" class="opcoes">
+          <legend>Escolha uma opção</legend>
+          <label :for={{o, i} <- Enum.with_index(@produto.opcoes)}>
+            <input
+              type="radio"
+              name="opcao"
+              value={o.nome}
+              checked={i == 0}
+              data-foto={o.foto}
+              data-desenho={desenho(@produto.categoria)}
+              data-whatsapp={Whatsapp.link_produto(@produto, o.nome)}
+            />
+            <span>{o.nome}</span>
+          </label>
+        </fieldset>
+        <p :if={match?([%{nome: nome}] when nome != "", @produto.opcoes)} class="opcao-unica">
+          {hd(@produto.opcoes).nome}
+        </p>
+
+        <a
+          id="consultar"
+          class="pilula botao-whatsapp"
+          href={Whatsapp.link_produto(@produto, hd(@produto.opcoes).nome)}
+          target="_blank"
+          rel="noopener"
+        >
+          <svg
+            aria-hidden="true"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ><path d="M20.5 11.5a8.3 8.3 0 0 1-12.2 7.3L3.7 20.3l1.5-4.5A8.3 8.3 0 1 1 20.5 11.5Z">
+          </path></svg> Consultar no WhatsApp
+        </a>
+        <p class="produto-aviso">A loja confirma o preço e se tem o produto hoje.</p>
+        <p :if={medicamento?(@produto)} class="produto-aviso">
+          Antes de usar um medicamento, confirme a indicação e a dose com um veterinário.
+        </p>
+        <p class="produto-codigo">Código {@produto.codigo}</p>
+      </div>
+    </div>
+
+    <section :if={@parecidos != []} class="parecidos">
+      <h2 class="subtitulo">Mais em {@produto.categoria.nome}</h2>
+      <div class="grade grade-quatro">
+        <.cartao :for={p <- @parecidos} produto={p} />
+      </div>
+    </section>
+  </main>
+</div>
+<script type="module" src={~p"/assets/js/produto.js"}>
+</script>

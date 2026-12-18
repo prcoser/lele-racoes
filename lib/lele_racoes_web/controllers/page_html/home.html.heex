@@ -3,22 +3,7 @@
   style="background-color: #ffffff; color: #1C1916; font-family: Asap, 'Trebuchet MS', sans-serif; font-size: 19px; line-height: 1.6; overflow-x: clip"
 >
   <div style="background-color: #E4EEF3">
-    <header style="box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: 28px clamp(20px, 5vw, 40px) 0; display: flex; align-items: center; justify-content: space-between; gap: 20px">
-      <a href="#topo" style="display: block; flex: none; border-radius: 50%"><img
-        src={~p"/images/logo.png"}
-        alt="Lele Rações, produtos em geral para o seu animal"
-        style="display: block; width: clamp(96px, 10vw, 136px); aspect-ratio: 1 / 1"
-      /></a>
-      <nav
-        class="menu"
-        aria-label="Seções da página"
-        style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 clamp(16px, 2.8vw, 40px); font-size: 18px; font-weight: 500"
-      >
-        <a href="#loja" style="padding: 9px 0; text-decoration: none">A loja</a>
-        <a href="#contato" style="padding: 9px 0; text-decoration: none">Contato</a>
-        <a href="#mapa" style="padding: 9px 0; text-decoration: none">Onde fica</a>
-      </nav>
-    </header>
+    <Layouts.cabecalho />
 
     <section
       aria-label="Início"
@@ -127,73 +112,36 @@
     </section>
   </div>
 
-  <section
-    id="loja"
-    style="box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: clamp(96px, 11vw, 168px) clamp(20px, 5vw, 40px) clamp(56px, 6.5vw, 96px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 24px 72px; align-items: baseline"
-  >
-    <h2 style="margin: 0; font-family: Sansita, 'Trebuchet MS', sans-serif; font-weight: 700; font-size: clamp(36px, 3.8vw, 55px); line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance">
-      Abrimos em 2021 e&nbsp;seguimos em família
-    </h2>
-    <p style="margin: 0; max-width: 26em; font-size: clamp(20px, 1.75vw, 25px); line-height: 1.55; text-wrap: pretty">
-      A Lele Rações é loja de bairro. Você passa a caminho de casa, conta do que o seu animal precisa e a gente separa.
-    </p>
-  </section>
+  <section id="produtos" class="largura vitrine">
+    <div class="vitrine-topo">
+      <h2 class="titulo">O que tem na loja</h2>
+      <form class="busca" role="search" action={~p"/produtos"}>
+        <label for="busca-inicio">O que você procura?</label>
+        <input
+          id="busca-inicio"
+          name="busca"
+          type="search"
+          placeholder="Ração, coleira, antipulgas"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+      </form>
+    </div>
 
-  <section
-    id="contato"
-    aria-label="Contato"
-    style="box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px) clamp(88px, 10vw, 152px)"
-  >
-    <a
-      class="linha"
-      href="https://wa.me/message/JHHYMNFOP7J7I1"
-      target="_blank"
-      rel="noopener"
-      style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; padding: 30px 0 32px; border-top: 2px solid #1C1916; color: #1C1916; text-decoration: none"
-    >
-      <span
-        class="nome"
-        style="flex: 1 1 max(300px, calc(50% + 4px)); box-sizing: border-box; font-family: Sansita, 'Trebuchet MS', sans-serif; font-weight: 700; font-size: clamp(40px, 4.8vw, 70px); line-height: 1.1; letter-spacing: -0.01em"
-      >WhatsApp</span>
-      <span style="flex: 999 1 230px; font-size: 20px; line-height: 1.5; text-wrap: balance">Pergunte o preço ou veja se tem na loja antes de sair de casa.</span>
-      <svg
-        aria-hidden="true"
-        width="40"
-        height="40"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        style="flex: none"
-      ><path d="M6.5 17.5 17.5 6.5M8.5 6.5h9v9"></path></svg>
-    </a>
-    <a
-      class="linha"
-      href="https://www.instagram.com/lele_racoes/"
-      target="_blank"
-      rel="noopener"
-      style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; padding: 30px 0 32px; border-top: 2px solid #1C1916; border-bottom: 2px solid #1C1916; color: #1C1916; text-decoration: none"
-    >
-      <span
-        class="nome"
-        style="flex: 1 1 max(300px, calc(50% + 4px)); box-sizing: border-box; font-family: Sansita, 'Trebuchet MS', sans-serif; font-weight: 700; font-size: clamp(40px, 4.8vw, 70px); line-height: 1.1; letter-spacing: -0.01em"
-      >Instagram</span>
-      <span style="flex: 999 1 230px; font-size: 20px; line-height: 1.5; text-wrap: balance">@lele_racoes</span>
-      <svg
-        aria-hidden="true"
-        width="40"
-        height="40"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        style="flex: none"
-      ><path d="M6.5 17.5 17.5 6.5M8.5 6.5h9v9"></path></svg>
-    </a>
+    <ul class="categorias">
+      <li :for={c <- @categorias}>
+        <a href={~p"/produtos?#{[categoria: c.id]}"}>
+          <span class="figura figura-desenho"><img src={desenho(c)} alt="" loading="lazy" /></span>
+          {c.nome}
+        </a>
+      </li>
+    </ul>
+
+    <h2 class="subtitulo">Alguns dos nossos produtos</h2>
+    <div class="grade grade-quatro">
+      <.cartao :for={p <- @destaques} produto={p} />
+    </div>
+    <a class="pilula botao-whatsapp" style="margin-top: 48px" href={~p"/produtos"}>Ver todos os produtos</a>
   </section>
 
   <section
@@ -386,3 +334,7 @@
     </div>
   </section>
 </div>
+<script type="module" src={~p"/assets/js/horario.js"}>
+</script>
+<script type="module" src={~p"/assets/js/mapa.js"}>
+</script>

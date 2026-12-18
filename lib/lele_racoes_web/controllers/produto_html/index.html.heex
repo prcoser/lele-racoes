@@ -1,0 +1,48 @@
+<div class="pagina">
+  <div class="faixa">
+    <Layouts.cabecalho />
+    <div class="largura catalogo-topo">
+      <h1 class="titulo">Produtos</h1>
+      <form id="busca" class="busca" role="search" action={~p"/produtos"}>
+        <label for="busca-texto">O que você procura?</label>
+        <input
+          id="busca-texto"
+          name="busca"
+          type="search"
+          placeholder="Ração, coleira, antipulgas"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+      </form>
+    </div>
+  </div>
+
+  <main class="largura catalogo">
+    <nav id="filtros" class="filtros" aria-label="Categorias" hidden>
+      <button type="button" data-categoria="" aria-pressed="true">Todos</button>
+      <button :for={c <- @categorias} type="button" data-categoria={c.id} aria-pressed="false">{c.nome}</button>
+    </nav>
+
+    <p id="contagem" class="contagem" aria-live="polite">{length(@produtos)} produtos</p>
+
+    <div id="lista" class="grade">
+      <.cartao
+        :for={p <- @produtos}
+        produto={p}
+        data-categoria={p.categoria.id}
+        data-busca={p.busca}
+      />
+    </div>
+
+    <div id="vazio" class="vazio" hidden>
+      <p>Não achamos esse produto na lista. Pergunte na loja, ele pode ter outro nome.</p>
+      <a class="pilula botao-whatsapp" href={Whatsapp.link_geral()} target="_blank" rel="noopener">
+        Perguntar no WhatsApp
+      </a>
+    </div>
+
+    <button id="mais" class="botao-mais" type="button" hidden>Mostrar mais produtos</button>
+  </main>
+</div>
+<script type="module" src={~p"/assets/js/catalogo.js"}>
+</script>

@@ -31,6 +31,8 @@ if config_env() == :dev do
       patterns: [
         # Static assets, except user uploads
         ~r"priv/static/(?!uploads/).*\.(js|css|png|jpeg|jpg|gif|svg)$"E,
+        # Lista de produtos
+        ~r"priv/produtos/.*\.csv$"E,
         # Router, Controllers, LiveViews and LiveComponents
         ~r"lib/lele_racoes_web/router\.ex$"E,
         ~r"lib/lele_racoes_web/(controllers|live|components)/.*\.(ex|heex)$"E

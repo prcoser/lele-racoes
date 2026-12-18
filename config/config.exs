@@ -10,6 +10,11 @@ import Config
 config :lele_racoes,
   generators: [timestamp_type: :utc_datetime]
 
+# Número do WhatsApp da loja, só com dígitos: 55, o DDD e o número.
+# Com nil, os botões abrem a conversa pelo link geral da loja, sem o nome
+# do produto na mensagem.
+config :lele_racoes, :whatsapp, "5527995043320"
+
 # Configure the endpoint
 config :lele_racoes, LeleRacoesWeb.Endpoint,
   url: [host: "localhost"],

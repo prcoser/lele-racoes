@@ -6,5 +6,7 @@ defmodule LeleRacoesWeb.PageHTML do
   """
   use LeleRacoesWeb, :html
 
+  import LeleRacoesWeb.ProdutoComponents
+
   embed_templates "page_html/*"
 end
